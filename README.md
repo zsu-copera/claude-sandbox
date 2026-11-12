@@ -446,6 +446,7 @@ separate decisions.
 | `sandbox-task.sh`, `tools/tasks/` | Registered task plans, checked launch-handoff text, status and audit collection; no automatic agent launch |
 | `OPERATOR.md` | Outside-agent procedure, approval rules and audit boundaries |
 | `verify-tasks.sh`, `tests/tasks/` | Disposable task-controller and read-only collection coverage |
+| `campaigns/` | One folder per body of work that might run through the sandbox: its plan, tasks and decisions. Not part of the scaffold |
 
 ## Review-round import boundary
 
