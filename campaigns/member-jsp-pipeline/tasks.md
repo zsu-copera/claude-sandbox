@@ -23,9 +23,21 @@ Decided 2026-11-12; the reasoning and the second opinions are in
       pipeline resolves except the `{TICKET}` template placeholder. The branch also carries
       the EPD-673 popover documents and ADR-2026-004, which the extraction leaves behind and
       which still need their own route to `main`.
-- [ ] **R2. Decide where the accessibility material lives.** The canonical standards stay in
-      `Documentation/Accessibility/`. Decide whether `a11y-quick-rules.md` and `aria-harness/`
-      move with the pipeline or stay in `accessibility-checkpoint/` (see `BACKLOG.md` B6).
+- [ ] **R2. Decide where the accessibility material lives.** Partly done 2026-11-12.
+      - **Standards: done.** Owner's decision: the pipeline carries its own copy, updated when
+        the accessibility owners announce a change (expected to be rare);
+        `Documentation/Accessibility/` stays canonical. Commit `94c61612d` on
+        `pipeline-consolidation` adds `jsp-conversion-pipeline/accessibility/`: the three
+        standards files plus the four screen-reader guides they link to, byte-identical to
+        `main` `9168f5ce4` (standards last changed `0c254926e`, 2026-09-28), in a layout that
+        mirrors the source so their links work. Its `README.md` lists the source blobs and the
+        update steps, and the registry now points at the copy. The copy sits inside the
+        pipeline folder, so R5's extraction takes it automatically.
+      - **Still open:** `a11y-quick-rules.md` stays in `accessibility-checkpoint/` (on
+        `main`, last changed 2026-06-10, and its one link goes to the checkpoint's stale
+        standards copy). `aria-harness/` is not on `main` at all: it exists only on the local,
+        unpushed `Documentation` branch `EEP-24-password-requirement-announcement-docs`.
+        Decide whether each comes into the pipeline (see `BACKLOG.md` B6).
 - [ ] **R3. Settle ownership and access before creating the repository:** an owner, a rule
       that pipeline changes reach `main` by pull request, visibility in the org, and access
       for the external team.
