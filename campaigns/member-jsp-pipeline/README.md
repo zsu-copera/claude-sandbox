@@ -3,14 +3,16 @@
 **Goal:** a JSP to Angular conversion pipeline for the **member** portal, modeled on the
 agency pipeline, and a decision on whether member conversions run through this sandbox.
 
-**Status (2026-11-12):** started. Nothing written yet ([tasks](tasks.md)).
+**Status (2026-11-12):** started. The pipeline is moving to its own repository first
+([pipeline-repository.md](pipeline-repository.md)); the member inventory can start now
+([tasks](tasks.md)).
 
 **Where the work lives:**
 
 | What | Where |
 |---|---|
-| The member pipeline playbooks | `Documentation/External-Team/member/`, folder name to be decided (task M2). Never in this repository. |
-| The agency pipeline it is modeled on | `Documentation/External-Team/agency/jsp-conversion-pipeline/` |
+| The member pipeline playbooks | The new pipeline repository, once extracted (tasks R1 to R7, M2). Never in this repository. |
+| The agency pipeline it is modeled on | `Documentation/External-Team/agency/jsp-conversion-pipeline/` until cutover (R6) |
 | Converted code | `prj`, the `member` module |
 | The sandbox question, plans and tasks | This folder |
 
@@ -32,9 +34,8 @@ comes before any pipeline design.
 
 - **The registry is unmerged.** `conversion-registry.md`, the agency pipeline's router and
   record of completed conversions, exists only on the `Documentation` branch
-  `retire-copilot-instructions`. That branch is not pushed (`BACKLOG.md`, the closed
-  `copilot-instructions.md` row). A member pipeline that copies the agency layout depends on
-  it landing.
+  `retire-copilot-instructions`, which is not pushed. Task R1 brings it onto the
+  consolidation branch the new repository is extracted from.
 - **The conversion skill is on one machine.** `agency-jsp-to-angular` lives in
   `prj/.agents/`, which is git-ignored (`BACKLOG.md` B3). A member skill would have the same
   problem until B3 is decided.
@@ -48,8 +49,9 @@ comes before any pipeline design.
 
 ### How the sandbox fits
 
-- **It fits as it is:** same two repositories, and `memberWWW` is a documented
-  `PREPARE_PROFILES` value (README, step 3).
+- **It fits as it is, until the pipeline moves:** same two repositories, and `memberWWW` is
+  a documented `PREPARE_PROFILES` value (README, step 3). Once the pipeline has its own
+  repository, the sandbox needs a third (task M8).
 - **Member work has run in it before:** JWA-2906 (PSC v2) ran one round, on Copilot
   (the 2026-09-22 operator field report).
 - **Claude has not yet run code-changing work in it.** Karma passed inside Claude's inner
@@ -78,4 +80,5 @@ comes before any pipeline design.
 
 | Date | Decision |
 |---|---|
-| 2026-11-12 | Track this campaign here; the pipeline documents go in `Documentation`. |
+| 2026-11-12 | Track this campaign here; the pipeline documents go in `Documentation`. **Superseded the same day by the next row.** |
+| 2026-11-12 | The conversion pipeline moves out of `Documentation` into its own repository in the company GitHub org, built on a pushed consolidation branch and extracted with history; `Documentation` `main` gets only the cutover. The member pipeline is written there. Two independent reviews advised splitting later; the owner chose now, with their findings carried into tasks R1 to R7 ([pipeline-repository.md](pipeline-repository.md)). |
