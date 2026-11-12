@@ -8,12 +8,21 @@ Context is in the [README](README.md). Shared scaffold work is tracked in `BACKL
 Decided 2026-11-12; the reasoning and the second opinions are in
 [pipeline-repository.md](pipeline-repository.md).
 
-- [ ] **R1. Consolidate on a branch.** From `Documentation` `origin/main`, create one
-      consolidation branch and merge `retire-copilot-instructions` and
-      `EPD-625-stars-intra-submit-block-docs` into it. Resolve the conflicts in the four
-      shared `form-jsps` files (`EPD-625-implementation-log.md`, `README.md`,
-      `phase8-cleanup-backlog.md`, `variations-and-decisions.md`). Agree with the owners of
-      the popover and EPD-625 commits before pushing, then push it.
+- [x] **R1. Consolidate on a branch.** Done 2026-11-12, owners agreed. `Documentation`
+      branch `pipeline-consolidation` (pushed, head `1a405e86c`) is `origin/main`
+      (`9168f5ce4`) plus three commits:
+      - `b261c5192` merges `retire-copilot-instructions`. Its only conflict was
+        `ADRs/README.md`, resolved as main's index plus the ADR-2026-004 row.
+      - `f2f05ad5a` merges `EPD-625-stars-intra-submit-block-docs`, cleanly. The four shared
+        `form-jsps` files did not conflict, and their merged outlines read in order.
+      - `1a405e86c` updates the registry's EPD-625 entry for the 2026-07-22 follow-up, which
+        the registry's branch never had.
+
+      Checked afterwards: no local or remote branch has a pipeline or
+      `copilot-instructions.md` commit missing from it, and every relative link in the
+      pipeline resolves except the `{TICKET}` template placeholder. The branch also carries
+      the EPD-673 popover documents and ADR-2026-004, which the extraction leaves behind and
+      which still need their own route to `main`.
 - [ ] **R2. Decide where the accessibility material lives.** The canonical standards stay in
       `Documentation/Accessibility/`. Decide whether `a11y-quick-rules.md` and `aria-harness/`
       move with the pipeline or stay in `accessibility-checkpoint/` (see `BACKLOG.md` B6).
