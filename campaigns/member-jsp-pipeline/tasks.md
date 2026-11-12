@@ -33,11 +33,17 @@ Decided 2026-11-12; the reasoning and the second opinions are in
         mirrors the source so their links work. Its `README.md` lists the source blobs and the
         update steps, and the registry now points at the copy. The copy sits inside the
         pipeline folder, so R5's extraction takes it automatically.
-      - **Still open:** `a11y-quick-rules.md` stays in `accessibility-checkpoint/` (on
-        `main`, last changed 2026-06-10, and its one link goes to the checkpoint's stale
-        standards copy). `aria-harness/` is not on `main` at all: it exists only on the local,
-        unpushed `Documentation` branch `EEP-24-password-requirement-announcement-docs`.
-        Decide whether each comes into the pipeline (see `BACKLOG.md` B6).
+      - **Quick rules: done.** They came in with the pipeline's first commit, so they are
+        pipeline material and moved (`git mv`, `10fb3c606`) to
+        `jsp-conversion-pipeline/accessibility/a11y-quick-rules.md`, linked to the standards
+        copy. `506fdff1a` then aligned them with the current standards: no `role="alert"` on
+        the error summary (the standard now forbids it), named error and page lists, no
+        `disabled` submit buttons, focus moves to a self-replacing control's replacement.
+      - **Still open: the ARIA harness** (`accessibility-checkpoint/aria-harness/`) and the
+        EEP-24-A11Y real-component probe. Neither is on `main`. Both are on
+        `Documentation` branch `EEP-24-password-requirement-announcement-docs`, whose remote
+        copy is older than the local one: the local branch was rebased and carries unpushed
+        work to 2026-10-05. What to do with them is being discussed (2026-11-12).
 - [ ] **R3. Settle ownership and access before creating the repository:** an owner, a rule
       that pipeline changes reach `main` by pull request, visibility in the org, and access
       for the external team.
@@ -45,8 +51,9 @@ Decided 2026-11-12; the reasoning and the second opinions are in
       repository with different access.
 - [ ] **R5. Extract with history.** Run `git filter-repo` on the consolidation branch, keeping
       `External-Team/agency/jsp-conversion-pipeline/` and
-      `External-Team/agency/copilot-instructions.md` (the registry's predecessor). Keep the
-      old-to-new commit map. Publish to the org.
+      `External-Team/agency/copilot-instructions.md` (the registry's predecessor) and
+      `External-Team/agency/accessibility-checkpoint/a11y-quick-rules.md` (the quick rules'
+      path before `10fb3c606`). Keep the old-to-new commit map. Publish to the org.
 - [ ] **R6. Cut over.** One pull request to `Documentation` `main` removes the folder and adds a
       pointer README. Update every reference: the workspace `CLAUDE.md`, the skill,
       this repository's `overlay/CLAUDE.md`, `AGENTS.md` and `BACKLOG.md`, and links into
