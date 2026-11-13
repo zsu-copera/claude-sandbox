@@ -46,16 +46,29 @@ Decided 2026-11-12; the reasoning and the second opinions are in
         writes a new dated file per run instead of overwriting `findings-blink.md`, and finds
         `ws` through `WS_MODULE`. The README gives its role (on demand, not a step or a
         sign-off) and replaces the impossible "disable the command sandbox" note. F5 and F7
-        are marked not production-faithful. Tested on the Windows host with Chrome 157; not
-        yet in the sandbox (A2).
+        are marked not production-faithful. `678a29e13` then fixed two cold-start races
+        found by A2. Works on the Windows host (Chrome 157) and in the sandbox image (A2).
       - **Real-component probe: becomes a pilot (A1 to A4), not a framework.** Decided
         2026-11-13 after the second opinions in
         [reviews/2026-11-12-accessibility-tooling/](reviews/2026-11-12-accessibility-tooling/).
 - [ ] **R3. Settle ownership and access before creating the repository:** an owner, a rule
       that pipeline changes reach `main` by pull request, visibility in the org, and access
       for the external team.
-- [ ] **R4. Check the historical implementation logs** for material that should not move to a
-      repository with different access.
+- [x] **R4. Check the historical implementation logs** for material that should not move to a
+      repository with different access. Done 2026-11-13: nothing to remove. Scanned every
+      version that R5 would carry (125 blobs of 50 paths over 25 commits, as of
+      `pipeline-consolidation` `1382a9890`), not just the current files:
+      - **None found:** credentials, keys, tokens, connection strings, internal host names,
+        Atlassian or Okta URLs, local user paths, or confidentiality markings.
+      - **Example values only:** the IPs are loopback or version numbers. The one SSN-shaped
+        and one phone-shaped string are format examples, and the e-mail addresses are
+        `example.com`.
+      - **Security wording is engineering detail:** reviewer checklists and error-handling
+        notes, not a write-up of an open weakness. There is no SQL or schema detail.
+
+      This was a pattern scan plus a check of each hit's context, not a line-by-line read. The
+      logs do describe Java services, Angular components and endpoints, as any code
+      documentation does. Rerun it if R5 picks up commits after `1382a9890`.
 - [ ] **R5. Extract with history.** Run `git filter-repo` on the consolidation branch, keeping
       `External-Team/agency/jsp-conversion-pipeline/` and
       `External-Team/agency/copilot-instructions.md` (the registry's predecessor) and
@@ -79,16 +92,24 @@ a minimal Angular workspace compiling a real feature module, driven over CDP. It
 dialogs.
 
 - [ ] **A1. Pilot on one more agency screen,** on Angular 22 `main`, inside the sandbox under
-      the unchanged policy (headless shell). Keep its scenarios, mock backend and shell
+      the unchanged policy (headless shell). **Blocked by `BACKLOG.md` S-17:** the sandbox
+      cannot yet warm `main`. Keep its scenarios, mock backend and shell
       app-specific; share only what a second use proves shared. Fix the two blockers first: it
       refuses to run with uncommitted `prj` changes (pre-deploy work is uncommitted), and it
       records HEAD without proving the bundle came from it. Build into a per-run directory, not
       the fixed one it deletes each run.
 - [ ] **A2. Run the ARIA harness probe in the sandbox** with `CHROME_BIN` on the headless
-      shell, and record the result in the harness README. Small; can go with A1.
+      shell, and record the result in the harness README. **Image half done 2026-11-13:**
+      it works in fresh `localhost/pera-sandbox` containers (headless shell, Chromium 153, no
+      network) after `678a29e13` fixed two cold-start races. Its verdicts match the Chromium 150
+      record. **Still open:** a run inside a live agent session, under Claude Code's command
+      sandbox. Do it in A1's session rather than starting one for this alone.
 - [ ] **A3. Compare with axe-core and Playwright** on the same screen (peravibes already uses
-      `@axe-core/playwright`), including whether they install offline from Nexus. Prefer them
-      for whatever they cover equally well.
+      `@axe-core/playwright`). Prefer them for whatever they cover equally well. **Install half
+      done 2026-11-13:** `@axe-core/playwright` 4.14.0, `axe-core` 4.14.0 and
+      `playwright-core` 1.65.0 all download intact through Nexus `java-npm-group-public`.
+      `playwright-core` fetches no browser of its own, so it would be pointed at the headless
+      shell. **Still open:** the comparison itself, which needs A1's screen.
 - [ ] **A4. Pilot on one JSP-hosted member app,** with M9. It needs a host per app (the JSP
       supplies the base URL, host element, legacy scripts and surrounding content), not one
       member shell. After A1 to A4, decide what to extract and whether it becomes an optional
