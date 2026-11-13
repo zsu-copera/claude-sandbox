@@ -39,11 +39,18 @@ Decided 2026-11-12; the reasoning and the second opinions are in
         copy. `506fdff1a` then aligned them with the current standards: no `role="alert"` on
         the error summary (the standard now forbids it), named error and page lists, no
         `disabled` submit buttons, focus moves to a self-replacing control's replacement.
-      - **Still open: the ARIA harness** (`accessibility-checkpoint/aria-harness/`) and the
-        EEP-24-A11Y real-component probe. Neither is on `main`. Both are on
-        `Documentation` branch `EEP-24-password-requirement-announcement-docs`, whose remote
-        copy is older than the local one: the local branch was rebased and carries unpushed
-        work to 2026-10-05. What to do with them is being discussed (2026-11-12).
+      - **ARIA harness: done 2026-11-13.** Copied from `3ddbde961` on
+        `EEP-24-password-requirement-announcement-docs` (the harness is identical on the
+        pushed and local copies of that branch) to `jsp-conversion-pipeline/accessibility/aria-harness/`:
+        `dde05504c` is the byte-identical copy, `1382a9890` the adaptation. The probe now
+        writes a new dated file per run instead of overwriting `findings-blink.md`, and finds
+        `ws` through `WS_MODULE`. The README gives its role (on demand, not a step or a
+        sign-off) and replaces the impossible "disable the command sandbox" note. F5 and F7
+        are marked not production-faithful. Tested on the Windows host with Chrome 157; not
+        yet in the sandbox (A2).
+      - **Real-component probe: becomes a pilot (A1 to A4), not a framework.** Decided
+        2026-11-13 after the second opinions in
+        [reviews/2026-11-12-accessibility-tooling/](reviews/2026-11-12-accessibility-tooling/).
 - [ ] **R3. Settle ownership and access before creating the repository:** an owner, a rule
       that pipeline changes reach `main` by pull request, visibility in the org, and access
       for the external team.
@@ -61,6 +68,35 @@ Decided 2026-11-12; the reasoning and the second opinions are in
       (`BACKLOG.md` B3).
 - [ ] **R7. Restructure into a shared core plus portal folders,** as a separate change after
       R5 and after M1 shows what is actually shared.
+
+## Accessibility checks before UAT
+
+The design and accessibility review in UAT or dev stays the final check. These tasks are about
+whoever builds a page catching avoidable problems before that review, and a result is always
+framed as found, couldn't test, or still needs the expert, never as a pass. The source is EEP-24's
+real-component probe (`a11y-audit-evidence/` on `EEP-24-password-requirement-announcement-docs`):
+a minimal Angular workspace compiling a real feature module, driven over CDP. It audited two
+dialogs.
+
+- [ ] **A1. Pilot on one more agency screen,** on Angular 22 `main`, inside the sandbox under
+      the unchanged policy (headless shell). Keep its scenarios, mock backend and shell
+      app-specific; share only what a second use proves shared. Fix the two blockers first: it
+      refuses to run with uncommitted `prj` changes (pre-deploy work is uncommitted), and it
+      records HEAD without proving the bundle came from it. Build into a per-run directory, not
+      the fixed one it deletes each run.
+- [ ] **A2. Run the ARIA harness probe in the sandbox** with `CHROME_BIN` on the headless
+      shell, and record the result in the harness README. Small; can go with A1.
+- [ ] **A3. Compare with axe-core and Playwright** on the same screen (peravibes already uses
+      `@axe-core/playwright`), including whether they install offline from Nexus. Prefer them
+      for whatever they cover equally well.
+- [ ] **A4. Pilot on one JSP-hosted member app,** with M9. It needs a host per app (the JSP
+      supplies the base URL, host element, legacy scripts and surrounding content), not one
+      member shell. After A1 to A4, decide what to extract and whether it becomes an optional
+      part of the guide's Phase 8 (QA & Cleanup), not a new phase.
+
+Known limits to carry into any write-up: no Arial or Font Awesome in the sandbox, so screenshots
+are not visual evidence; the live-region recorder sees only explicit `aria-live` regions; the
+contrast check ignores foreground transparency.
 
 ## The pipeline
 
